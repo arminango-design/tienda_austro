@@ -84,7 +84,7 @@ export const productos = [
    {
     id: 9,
     nombre: "Juego de té de cerámica",
-    categoria: "Accesorios",
+    categoria: "Varios",
     precio: 14.50,
     imagen: "/img/vajillas.jfif",
     descripcion: "Juego de té de cerámica, elaborado a mano en Cuenca.",

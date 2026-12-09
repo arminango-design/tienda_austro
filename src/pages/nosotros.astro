@@ -1,0 +1,84 @@
+
+---
+// index.astro · Página de inicio → ruta "/"
+// Hero + 3 productos destacados + botón hacia el catálogo + beneficios.
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import Beneficio from "../components/Beneficio.astro";
+import { productos } from "../data/productos.js";
+ 
+// Solo los productos marcados con destacado: true (son 3)
+const destacados = productos.filter((p) => p.destacado);
+---
+ 
+<Layout titulo="Inicio" descripcion="Artesanías de Cuenca y del Austro ecuatoriano">
+  <section class="hero">
+    <h1>Artesanías del Austro, hechas a mano</h1>
+    <p>
+      Sombreros de paja toquilla, cerámica, joyería de filigrana y textiles
+      tradicionales de Cuenca, Sígsig, Chordeleg y Gualaceo.
+    </p>
+    <a class="boton" href="/productos">Ver catálogo</a>
+  </section>
+ 
+  <section class="destacados">
+    <h2>Productos destacados</h2>
+    <div class="grilla">
+      {destacados.map((producto) => <ProductCard {...producto} />)}
+    </div>
+  </section>
+ 
+  <section class="beneficios">
+    <h2>¿Por qué comprar con nosotros?</h2>
+    <div class="grilla">
+      <Beneficio
+        icono="🧶"
+        titulo="Hecho a mano"
+        texto="Cada pieza la elaboran artesanos del Austro con técnicas tradicionales."
+      />
+      <Beneficio
+        icono="🚚"
+        titulo="Envíos en Cuenca"
+        texto="Recibe tu pedido en la puerta de tu casa, de forma rápida y segura."
+      />
+      <Beneficio
+        icono="🤝"
+        titulo="Comercio justo"
+        texto="Tu compra apoya directamente a las familias artesanas de la región."
+      />
+    </div>
+  </section>
+</Layout>
+ 
+<style>
+  .hero {
+    background: var(--paja);
+    border-radius: var(--radio);
+    padding: 48px 32px;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+ 
+  .hero h1 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    margin: 0 0 12px;
+  }
+ 
+  .hero p {
+    max-width: 620px;
+    margin: 0 auto 24px;
+    color: var(--suave);
+  }
+ 
+  .destacados h2 {
+    margin-bottom: 20px;
+  }
+ 
+  .beneficios {
+    margin-top: 48px;
+  }
+ 
+  .beneficios h2 {
+    margin-bottom: 20px;
+  }
+</style>

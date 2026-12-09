@@ -1,0 +1,47 @@
+---
+// Beneficio.astro · Tarjeta REUTILIZABLE de beneficio
+// Recibe tres props desde la página que la usa:
+//   icono  → emoji o símbolo que se muestra arriba
+//   titulo → título corto del beneficio
+//   texto  → descripción breve
+const { icono, titulo, texto } = Astro.props;
+---
+
+<article class="beneficio">
+  <span class="beneficio-icono" aria-hidden="true">{icono}</span>
+  <h3>{titulo}</h3>
+  <p>{texto}</p>
+</article>
+
+<style>
+  .beneficio {
+    background: var(--tarjeta);
+    border-radius: var(--radio);
+    box-shadow: 0 2px 10px rgba(46, 42, 38, 0.08);
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .beneficio-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 12px;
+    font-size: 1.8rem;
+    background: var(--paja);
+    border-radius: 50%;
+  }
+
+  .beneficio h3 {
+    margin: 0 0 6px;
+    color: var(--principal);
+  }
+
+  .beneficio p {
+    margin: 0;
+    color: var(--suave);
+    font-size: 0.95rem;
+  }
+</style>
